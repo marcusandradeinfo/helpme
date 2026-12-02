@@ -12,23 +12,32 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-x=zeh^411(8_#2qit_blzpv2_=ao$x)een+ts=@o2!p)0yy50r'
+SECRET_KEY = os.getenv(
+    'DJANGO_SECRET_KEY',
+    'django-insecure-x=zeh^411(8_#2qit_blzpv2_=ao$x)een+ts=@o2!p)0yy50r',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv('DJANGO_DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = [
+    "marcusandradeinfo.tech",
+    "www.marcusandradeinfo.tech",
     "www.marcusandradeinfo.com.br",
     "localhost",
-    "127.0.0.1"
-
+    "127.0.0.1",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
+    "https://marcusandradeinfo.tech",
+    "https://www.marcusandradeinfo.tech",
     "https://www.marcusandradeinfo.com.br",
     "http://localhost:8000",
-    "http://127.0.0.1:8000"
+    "http://127.0.0.1:8000",
 ]
+
+# Atrás do Nginx com HTTPS
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 
 
