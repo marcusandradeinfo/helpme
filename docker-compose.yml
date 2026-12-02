@@ -3,10 +3,15 @@ services:
     build: .
     environment:
       - DJANGO_ENV=production
+      - SQLITE_PATH=/app/data/db.sqlite3
     container_name: helpme
+    command: sh -c "python manage.py migrate --noinput && gunicorn app.wsgi:application --bind 0.0.0.0:8005"
     ports:
-      - "8003:8000"
+      - "8003:8005"
     volumes:
-      - ./db.sqlite3:/app/db.sqlite3
+      - helpme_db:/app/data
       - ./app/static:/app/app/static
     restart: always
+
+volumes:
+  helpme_db:
